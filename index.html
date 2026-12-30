@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Post All</title>
+  <meta name="description" content="Upload one video, post it everywhere.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Post All">
+  <meta property="og:description" content="Upload one video, post it everywhere.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Post All">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="demoBar" hidden>Demo. Nothing really gets posted. <a href="./">Leave demo</a></div>
+
+  <header id="top" hidden>
+    <nav class="tabs" aria-label="Pages">
+      <button id="tabNew" aria-current="page">New post</button>
+      <button id="tabPosts">Posts <span id="postsBadge" hidden></span></button>
+    </nav>
+    <button id="gear" class="icon-btn" aria-label="Accounts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1-4 4-6 8-6s7 2 8 6"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section id="viewSetup" hidden></section>
+
+    <section id="viewNew" hidden>
+      <div id="pendingBox" class="notice" hidden></div>
+      <div id="connectBox" class="notice" hidden></div>
+
+      <input id="file" type="file" accept="video/*" class="vh" aria-label="Choose a video">
+      <div id="videoCard"></div>
+
+      <div class="field">
+        <label for="caption">Caption</label>
+        <textarea id="caption" rows="5" placeholder="Write your caption and hashtags"></textarea>
+        <div class="under"><span id="ytHint"></span><span id="count">0 / 2,200</span></div>
+      </div>
+
+      <div class="field">
+        <span class="label">Post to</span>
+        <div id="platforms"></div>
+      </div>
+
+      <details id="more">
+        <summary>More options</summary>
+        <div class="field">
+          <label for="ytTitle">YouTube title</label>
+          <input id="ytTitle" type="text" maxlength="100" autocomplete="off" placeholder="First line of your caption">
+        </div>
+        <label class="switch"><span>Label as made with AI<small>For AI video or images that look real</small></span><input id="ai" type="checkbox"><i></i></label>
+      </details>
+    </section>
+
+    <section id="viewPosts" hidden></section>
+    <section id="viewAccounts" hidden></section>
+  </main>
+
+  <footer id="actions" hidden>
+    <p id="problem" role="alert" hidden></p>
+    <div id="busy" hidden><span id="busyText" role="status"></span><button id="busyStop">Stop</button></div>
+    <div id="buttons">
+      <button id="btnSchedule" class="btn">Schedule</button>
+      <button id="btnNow" class="btn primary">Post now</button>
+    </div>
+  </footer>
+
+  <dialog id="sheet"></dialog>
+  <div id="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
